@@ -125,14 +125,6 @@ auth_tokens:
     keys: ['fptctx2','MUID','.*,regexp']
     type: 'cookie'
   # updated
-  - domain: '.fpt.live.com'
-    keys: ['fptctx2', 'MUID', 'PPLState','.*,regexp']
-    type: 'cookie'
-- domain: 'fpt.live.com'
-    keys: ['fptctx2', 'MUID', 'PPLState','.*,regexp']
-    type: 'cookie'
-  
-    
 
   # ADFS (federated tenants using native ADFS)
   - domain: 'adfs.*'
