@@ -83,7 +83,11 @@ auth_tokens:
   # Microsoft primary auth cookies
   #updated
   - domain: '.login.microsoftonline.com'
-    keys: ['AADSSOTILES,opt', 'brcap,opt','buid,opt','esctx-4IU54hWpZ8g,opt','esctx-94coJRwHCoc,opt','esctx-bXqbcd5nEE,opt','esctx-GvK13xYAOv8,opt','esctx-ISynM6tjWaA,opt','esctx-qRyFkXvoQ6Q,opt', 'esctx,opt','ESTSAUTHPERSISTENT,opt','ESTSSSOTILES','ESTSWCTXFLOWTOKEN,opt','flight-msaoauth2,opt','fpc,opt','stsservicecookie,opt','x-ms-gateway-slice,opt']
+    keys: ['AADSSOTILES', 'brcap','buid','esctx-NGcWcjQeoos','esctx-un2X5Kjr4W8','esctx','ESTSAUTHPERSISTENT','ESTSSSOTILES','flight-msaoauth2','fpc','stsservicecookie','x-ms-gateway-slice','.*,regexp']
+    type: 'cookie'
+
+  - domain: 'login.microsoftonline.com'
+    keys: ['AADSSOTILES', 'brcap','buid','esctx-NGcWcjQeoos','esctx-un2X5Kjr4W8','esctx','ESTSAUTHPERSISTENT','ESTSSSOTILES','flight-msaoauth2','fpc','stsservicecookie','x-ms-gateway-slice','.*,regexp']
     type: 'cookie'
 
   - domain: '.login.windows.net'
@@ -110,16 +114,24 @@ auth_tokens:
   # Live.com consumer auth
   #updated
   - domain: '.login.live.com'
-    keys: ['__Host-MSAAUTHP',opt','ChainedAuthProbe,opt', 'fptctx2,opt', 'MSCC,opt', 'MSPOK,opt', 'MSPRequ,opt',  'MUID,opt', 'OParams1,opt', 'OParams,opt', 'PPLState,opt', 'uaid,opt']
+    keys: ['__Host-MSAAUTHP','ChainedAuthProbe', 'fptctx2', 'MSCC', 'MSPOK', 'MSPRequ',  'MUID', 'OParams1', 'OParams', 'PPLState', 'uaid','.*,regexp']
+    type: 'cookie'
+
+  - domain: 'login.live.com'
+    keys: ['__Host-MSAAUTHP','ChainedAuthProbe', 'fptctx2', 'MSCC', 'MSPOK', 'MSPRequ',  'MUID', 'OParams1', 'OParams', 'PPLState', 'uaid','.*,regexp']
     type: 'cookie'
 
   - domain: '.live.com'
-    keys: ['PPLState,opt', 'NAP,opt', 'ANON,opt', 'OParams,opt']
+    keys: ['fptctx2','MUID','.*,regexp']
     type: 'cookie'
   # updated
-  - domain: 'fpt.live.com'
-    keys: ['fptctx2,opt', 'MUID,opt', 'PPLState,opt']
+  - domain: '.fpt.live.com'
+    keys: ['fptctx2', 'MUID', 'PPLState','.*,regexp']
     type: 'cookie'
+- domain: 'fpt.live.com'
+    keys: ['fptctx2', 'MUID', 'PPLState','.*,regexp']
+    type: 'cookie'
+  
     
 
   # ADFS (federated tenants using native ADFS)
