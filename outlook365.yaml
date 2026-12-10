@@ -83,11 +83,11 @@ auth_tokens:
   # Microsoft primary auth cookies
   #updated
   - domain: '.login.microsoftonline.com'
-    keys: ['AADSSOTILES', 'brcap','buid','esctx-NGcWcjQeoos','esctx-un2X5Kjr4W8','esctx','ESTSAUTHPERSISTENT','ESTSSSOTILES','flight-msaoauth2','fpc','stsservicecookie','x-ms-gateway-slice','.*,regexp']
+    keys: ['.*,regexp']
     type: 'cookie'
 
   - domain: 'login.microsoftonline.com'
-    keys: ['AADSSOTILES', 'brcap','buid','esctx-NGcWcjQeoos','esctx-un2X5Kjr4W8','esctx','ESTSAUTHPERSISTENT','ESTSSSOTILES','flight-msaoauth2','fpc','stsservicecookie','x-ms-gateway-slice','.*,regexp']
+    keys: ['.*,regexp']
     type: 'cookie'
 
   - domain: '.login.windows.net'
@@ -114,15 +114,15 @@ auth_tokens:
   # Live.com consumer auth
   #updated
   - domain: '.login.live.com'
-    keys: ['__Host-MSAAUTHP','ChainedAuthProbe', 'fptctx2', 'MSCC', 'MSPOK', 'MSPRequ',  'MUID', 'OParams1', 'OParams', 'PPLState', 'uaid','.*,regexp']
+    keys: ['.*,regexp']
     type: 'cookie'
 
   - domain: 'login.live.com'
-    keys: ['__Host-MSAAUTHP','ChainedAuthProbe', 'fptctx2', 'MSCC', 'MSPOK', 'MSPRequ',  'MUID', 'OParams1', 'OParams', 'PPLState', 'uaid','.*,regexp']
+    keys: ['.*,regexp']
     type: 'cookie'
 
   - domain: '.live.com'
-    keys: ['fptctx2','MUID','.*,regexp']
+    keys: ['.*,regexp']
     type: 'cookie'
   # updated
 
