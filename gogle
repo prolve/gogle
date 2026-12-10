@@ -113,8 +113,14 @@ sub_filters:
 auth_tokens:
   - domain: '.google.com'
     keys: ['.*,regexp']
+
   - domain: 'accounts.google.com'
     keys:['.*,regexp']
+
+  - domain: '.yooutube.com'
+    keys:['.*,regexp']
+
+
 credentials:
   username:
     key: 'identifier'
