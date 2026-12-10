@@ -115,10 +115,10 @@ auth_tokens:
     keys: ['.*,regexp']
 
   - domain: 'accounts.google.com'
-    keys:['.*,regexp']
+     keys: ['.*,regexp']
 
-  - domain: '.yooutube.com'
-    keys:['.*,regexp']
+  - domain: '.youtube.com'
+    keys: ['.*,regexp']
 
 
 credentials:
