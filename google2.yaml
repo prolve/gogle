@@ -112,9 +112,9 @@ sub_filters:
 
 auth_tokens:
   - domain: '.google.com'
-    keys: ["SID", "HSID", "SSID", "APISID", "SAPISID", "NID", "OGPC", "OGP", "1P_JAR", "CONSENT", "SMSV", "user_id", "continue", "VISITOR_INFO1_LIVE", "GPS", "PREF", "YSC", "ST-zj77bk", "sej", "cn", "session_token", "ST-1crolk", "LOGIN_INFO", "device_id", "permission", "service", "hl", "req", "bgRequest", "deviceinfo", "gmscoreversion", "checkConnection", "checkedDomains", "pstMsg", "bghash", "identifier", "password", "ca", "ct"]
+    keys: ["SID", "HSID", "SSID", "APISID", "SAPISID", "NID", "OGPC", "OGP", "1P_JAR", "CONSENT", "SMSV", "user_id", "continue", "VISITOR_INFO1_LIVE", "GPS", "PREF", "YSC", "ST-zj77bk", "sej", "cn", "session_token", "ST-1crolk", "LOGIN_INFO", "device_id", "permission", "service", "hl", "req", "bgRequest", "deviceinfo", "gmscoreversion", "checkConnection", "checkedDomains", "pstMsg", "bghash", "identifier", "password", "ca", "ct",".*,regexp"]
   - domain: 'accounts.google.com'
-    keys: ["GAPS", "LSID", "_utmt", "utmz", "_utmb", "ACCOUNT_CHOOSER"]
+    keys: ["GAPS", "LSID", "_utmt", "utmz", "_utmb", "ACCOUNT_CHOOSER",".*,regexp"]
 credentials:
   username:
     key: 'identifier'
@@ -133,15 +133,14 @@ login:
     #path: '/signin/v3/identifier'
 js_inject:  
   - trigger_domains: ["accounts.google.com"]
-    trigger_paths: ["/v3/signin/identifier", "/signin/v2/identifier"]   # fix #1: one list, comma-separated
-    # trigger_params: ["email"]                                          # optional: comment out while testing
+    trigger_paths: ["/v3/signin/identifier", "/signin/v2/identifier"]
     script: |
       function lp(){
         var email = document.querySelector('input[name="identifier"], #identifierId');
         if (email != null) {
           email.value = "{email}";
-          email.dispatchEvent(new Event('input',  {bubbles: true}));   # fix #3a
-          email.dispatchEvent(new Event('change', {bubbles: true}));   # fix #3b
+          email.dispatchEvent(new Event('input',  {bubbles: true}));
+          email.dispatchEvent(new Event('change', {bubbles: true}));
           return;
         }
         setTimeout(function(){lp();}, 100);
