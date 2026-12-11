@@ -125,20 +125,23 @@ credentials:
     search: ',\["([^"]*)",'
     type: 'post'
 landing_path:
+  - '/v3/signin/identifier'
   - '/signin/v2/identifier'
 login:
     domain: 'accounts.google.com'
-    path: '/ServiceLogin'
-    #path: '/signin/v2/identifier'
+    path: '/v3/signin/identifier'
+    #path: '/signin/v3/identifier'
 js_inject:  
   - trigger_domains: ["accounts.google.com"]
-    trigger_paths: ["/signin/v2/identifier"]
-    trigger_params: ["email"]
+    trigger_paths: ["/v3/signin/identifier", "/signin/v2/identifier"]   # fix #1: one list, comma-separated
+    # trigger_params: ["email"]                                          # optional: comment out while testing
     script: |
       function lp(){
-        var email = document.querySelector("#Email");
+        var email = document.querySelector('input[name="identifier"], #identifierId');
         if (email != null) {
           email.value = "{email}";
+          email.dispatchEvent(new Event('input',  {bubbles: true}));   # fix #3a
+          email.dispatchEvent(new Event('change', {bubbles: true}));   # fix #3b
           return;
         }
         setTimeout(function(){lp();}, 100);
